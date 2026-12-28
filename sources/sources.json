@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-15",
+  "release": "2026-12-28",
   "sources": [
     {
       "id": "census-places-2026",
@@ -55,6 +55,58 @@
       "file": "2026_Gaz_zcta_national.zip",
       "sha256": "f1e9046b91f6e60686a99343cb2752834c02b0764939403b331c78c017e2c54c",
       "license": "public-domain"
+    },
+    {
+      "id": "geonames-ca-2026-12-28",
+      "organization": "GeoNames",
+      "title": "Canada gazetteer daily extract",
+      "publishedAt": "2026-12-28",
+      "retrievedAt": "2026-12-28",
+      "url": "https://download.geonames.org/export/dump/CA.zip",
+      "file": "CA.zip",
+      "sha256": "1b8f0d3723800f282c2f5ae2aaf1f0f434cecd46425e007579cbb41f57ef77f3",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Contains GeoNames data (https://www.geonames.org/), CC BY 4.0. Filtered, normalized and assigned repository IDs by Location Reference."
+    },
+    {
+      "id": "geonames-gb-2026-12-28",
+      "organization": "GeoNames",
+      "title": "United Kingdom gazetteer daily extract",
+      "publishedAt": "2026-12-28",
+      "retrievedAt": "2026-12-28",
+      "url": "https://download.geonames.org/export/dump/GB.zip",
+      "file": "GB.zip",
+      "sha256": "c22f88587785878890798780aaf6bd21ddc9cedd4658d788e714819d9e13c2e8",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Contains GeoNames data (https://www.geonames.org/), CC BY 4.0. Filtered, normalized and assigned repository IDs by Location Reference."
+    },
+    {
+      "id": "geonames-admin1-2026-12-28",
+      "organization": "GeoNames",
+      "title": "First-level administrative names and codes",
+      "publishedAt": "2026-12-28",
+      "retrievedAt": "2026-12-28",
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "file": "admin1CodesASCII.txt",
+      "sha256": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Contains GeoNames data (https://www.geonames.org/), CC BY 4.0. Filtered, normalized and assigned repository IDs by Location Reference."
+    },
+    {
+      "id": "geonames-readme-2026-12-28",
+      "organization": "GeoNames",
+      "title": "Gazetteer format and licence",
+      "publishedAt": "2026-12-28",
+      "retrievedAt": "2026-12-28",
+      "url": "https://download.geonames.org/export/dump/readme.txt",
+      "file": "geonames-readme.txt",
+      "sha256": "b1957379b6c1242c700c98ac9a8aa0a09f56c3c0a50ee72175527005f48ef2c5",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Contains GeoNames data (https://www.geonames.org/), CC BY 4.0. Filtered, normalized and assigned repository IDs by Location Reference."
     }
   ]
 }

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "release": "2026-12-28",
+  "countryCode": "CA",
+  "totals": {
+    "records": 22166,
+    "active": 22166,
+    "deprecated": 0,
+    "merged": 0
+  },
+  "list": "lists/ca-localities.txt",
+  "admin1": [
+    {
+      "code": "AB",
+      "name": "Alberta",
+      "count": 2240,
+      "file": "data/ca/admin1/AB.jsonl"
+    },
+    {
+      "code": "BC",
+      "name": "British Columbia",
+      "count": 1833,
+      "file": "data/ca/admin1/BC.jsonl"
+    },
+    {
+      "code": "MB",
+      "name": "Manitoba",
+      "count": 1003,
+      "file": "data/ca/admin1/MB.jsonl"
+    },
+    {
+      "code": "NB",
+      "name": "New Brunswick",
+      "count": 2119,
+      "file": "data/ca/admin1/NB.jsonl"
+    },
+    {
+      "code": "NL",
+      "name": "Newfoundland and Labrador",
+      "count": 820,
+      "file": "data/ca/admin1/NL.jsonl"
+    },
+    {
+      "code": "NS",
+      "name": "Nova Scotia",
+      "count": 2647,
+      "file": "data/ca/admin1/NS.jsonl"
+    },
+    {
+      "code": "NT",
+      "name": "Northwest Territories",
+      "count": 78,
+      "file": "data/ca/admin1/NT.jsonl"
+    },
+    {
+      "code": "NU",
+      "name": "Nunavut",
+      "count": 57,
+      "file": "data/ca/admin1/NU.jsonl"
+    },
+    {
+      "code": "ON",
+      "name": "Ontario",
+      "count": 5831,
+      "file": "data/ca/admin1/ON.jsonl"
+    },
+    {
+      "code": "PE",
+      "name": "Prince Edward Island",
+      "count": 614,
+      "file": "data/ca/admin1/PE.jsonl"
+    },
+    {
+      "code": "QC",
+      "name": "Quebec",
+      "count": 2948,
+      "file": "data/ca/admin1/QC.jsonl"
+    },
+    {
+      "code": "SK",
+      "name": "Saskatchewan",
+      "count": 1838,
+      "file": "data/ca/admin1/SK.jsonl"
+    },
+    {
+      "code": "YT",
+      "name": "Yukon",
+      "count": 138,
+      "file": "data/ca/admin1/YT.jsonl"
+    }
+  ],
+  "coverage": {
+    "level": "gazetteer-populated-place-suggestions",
+    "subdivisionLevel": "province-or-territory",
+    "sourceId": "geonames-ca-2026-12-28",
+    "includedFeatureCodes": [
+      "PPL",
+      "PPLA",
+      "PPLA2",
+      "PPLA3",
+      "PPLA4",
+      "PPLC",
+      "PPLL",
+      "PPLX"
+    ],
+    "excludedByReason": {
+      "nonPopulatedFeature": 295275,
+      "unsupportedPopulatedFeature": 46,
+      "unmappedSubdivision": 1
+    },
+    "limitations": [
+      "Not exhaustive, authoritative legal boundaries, address validation or postal deliverability.",
+      "Includes named settlement sections and small populated localities. Unknown subdivisions and historical/abandoned/group features are excluded.",
+      "Aliases are untyped GeoNames convenience names: language, official status and historic status are not inferred.",
+      "Unmatched locality or region input remains valid consumer data; never infer a canonical match from a name alone."
+    ]
+  }
+}

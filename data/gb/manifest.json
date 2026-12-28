@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "release": "2026-12-28",
+  "countryCode": "GB",
+  "totals": {
+    "records": 43693,
+    "active": 43693,
+    "deprecated": 0,
+    "merged": 0
+  },
+  "list": "lists/gb-localities.txt",
+  "admin1": [
+    {
+      "code": "ENG",
+      "name": "England",
+      "count": 32546,
+      "file": "data/gb/admin1/ENG.jsonl"
+    },
+    {
+      "code": "NIR",
+      "name": "Northern Ireland",
+      "count": 687,
+      "file": "data/gb/admin1/NIR.jsonl"
+    },
+    {
+      "code": "SCT",
+      "name": "Scotland",
+      "count": 6665,
+      "file": "data/gb/admin1/SCT.jsonl"
+    },
+    {
+      "code": "WLS",
+      "name": "Wales",
+      "count": 3795,
+      "file": "data/gb/admin1/WLS.jsonl"
+    }
+  ],
+  "coverage": {
+    "level": "gazetteer-populated-place-suggestions",
+    "subdivisionLevel": "constituent-country",
+    "sourceId": "geonames-gb-2026-12-28",
+    "includedFeatureCodes": [
+      "PPL",
+      "PPLA",
+      "PPLA2",
+      "PPLA3",
+      "PPLA4",
+      "PPLC",
+      "PPLL",
+      "PPLX"
+    ],
+    "excludedByReason": {
+      "nonPopulatedFeature": 65473,
+      "unmappedSubdivision": 6,
+      "unsupportedPopulatedFeature": 32
+    },
+    "limitations": [
+      "Not exhaustive, authoritative legal boundaries, address validation or postal deliverability.",
+      "Includes named settlement sections and small populated localities. Unknown subdivisions and historical/abandoned/group features are excluded.",
+      "Aliases are untyped GeoNames convenience names: language, official status and historic status are not inferred.",
+      "Unmatched locality or region input remains valid consumer data; never infer a canonical match from a name alone.",
+      "Includes Northern Ireland. Constituents are grouping regions, not postal counties. Crown Dependencies and overseas territories are not GB coverage."
+    ]
+  }
+}

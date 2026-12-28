@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "countries": {
+    "CA": {
+      "name": "Canada",
+      "subdivisionLevel": "province-or-territory",
+      "authorityUrl": "https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/introduction",
+      "license": "Statistics Canada Open Licence",
+      "subdivisions": [
+        {
+          "sourceCode": "01",
+          "code": "AB",
+          "name": "Alberta"
+        },
+        {
+          "sourceCode": "02",
+          "code": "BC",
+          "name": "British Columbia"
+        },
+        {
+          "sourceCode": "03",
+          "code": "MB",
+          "name": "Manitoba"
+        },
+        {
+          "sourceCode": "04",
+          "code": "NB",
+          "name": "New Brunswick"
+        },
+        {
+          "sourceCode": "05",
+          "code": "NL",
+          "name": "Newfoundland and Labrador"
+        },
+        {
+          "sourceCode": "07",
+          "code": "NS",
+          "name": "Nova Scotia"
+        },
+        {
+          "sourceCode": "08",
+          "code": "ON",
+          "name": "Ontario"
+        },
+        {
+          "sourceCode": "09",
+          "code": "PE",
+          "name": "Prince Edward Island"
+        },
+        {
+          "sourceCode": "10",
+          "code": "QC",
+          "name": "Quebec"
+        },
+        {
+          "sourceCode": "11",
+          "code": "SK",
+          "name": "Saskatchewan"
+        },
+        {
+          "sourceCode": "12",
+          "code": "YT",
+          "name": "Yukon"
+        },
+        {
+          "sourceCode": "13",
+          "code": "NT",
+          "name": "Northwest Territories"
+        },
+        {
+          "sourceCode": "14",
+          "code": "NU",
+          "name": "Nunavut"
+        }
+      ],
+      "authorityRetrievedAt": "2026-12-28",
+      "authoritySha256": "8952184626560cb04fb46f8b39a7ad083ed41a705e9ac0d7df89a63e1c9bb45f",
+      "licenseUrl": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "attribution": "Adapted from Statistics Canada, Standard Geographical Classification (SGC) 2021, Table B. This does not constitute an endorsement by Statistics Canada of this product."
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "subdivisionLevel": "constituent-country",
+      "authorityUrl": "https://www.ons.gov.uk/methodology/geography/ukgeographies/administrativegeography",
+      "license": "Open Government Licence v3.0",
+      "subdivisions": [
+        {
+          "sourceCode": "ENG",
+          "code": "ENG",
+          "name": "England"
+        },
+        {
+          "sourceCode": "NIR",
+          "code": "NIR",
+          "name": "Northern Ireland"
+        },
+        {
+          "sourceCode": "SCT",
+          "code": "SCT",
+          "name": "Scotland"
+        },
+        {
+          "sourceCode": "WLS",
+          "code": "WLS",
+          "name": "Wales"
+        }
+      ],
+      "authorityRetrievedAt": "2026-12-28",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "authorityEvidence": "Official page read through research tool; no downloaded-page checksum claimed."
+    }
+  }
+}

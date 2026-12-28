@@ -46,7 +46,6 @@ const currentCatalog = JSON.parse(await readFile(path.join(root, "catalog.json")
 const currentRelease = JSON.parse(await readFile(path.join(root, `releases/${currentCatalog.release}.json`), "utf8"));
 const country = JSON.parse(await readFile(path.join(root, "data/us/manifest.json"), "utf8"));
 const release = sourceManifest.release;
-country.release = release;
 country.zcta = {
   file: "data/us/zctas.jsonl",
   list: "lists/us-zctas.txt",
@@ -56,7 +55,9 @@ country.zcta = {
 };
 currentCatalog.release = release;
 currentCatalog.updatedAt = release;
-currentCatalog.countries[0].zctaCount = records.length;
+const usEntry = currentCatalog.countries.find((entry) => entry.code === "US");
+if (!usEntry) throw new Error("Missing US catalog entry");
+usEntry.zctaCount = records.length;
 
 await writeFile(path.join(root, country.zcta.file), `${records.map((record) => JSON.stringify(record)).join("\n")}\n`);
 await writeFile(path.join(root, country.zcta.list), `zcta\tlatitude\tlongitude\n${records.map((record) => [record.code, record.coordinates.latitude, record.coordinates.longitude].join("\t")).join("\n")}\n`);

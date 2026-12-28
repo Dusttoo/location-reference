@@ -19,9 +19,11 @@
           "publishedAt": { "type": "string", "format": "date" },
           "retrievedAt": { "type": "string", "format": "date" },
           "url": { "type": "string", "format": "uri", "pattern": "^https://" },
-          "file": { "type": "string", "pattern": "^[^/]+\\.zip$" },
+          "file": { "type": "string", "pattern": "^[^/]+\\.(zip|txt|html)$" },
           "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-          "license": { "type": "string", "minLength": 1 }
+          "license": { "type": "string", "minLength": 1 },
+          "licenseUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "attribution": { "type": "string", "minLength": 1 }
         },
         "additionalProperties": false
       }
