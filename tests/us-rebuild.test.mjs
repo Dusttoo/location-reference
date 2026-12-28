@@ -44,7 +44,11 @@ async function fixture(directory) {
     + codes.map((code) => `${code}||||||0|0`).join("\n") + "\n");
   const sources = [
     { id: "census-zcta-2026", file: "zctas.zip", sha256: hash(await readFile(path.join(directory, "sources/downloads/zctas.zip"))) },
-    { id: "synthetic-ca-source", sha256: "a".repeat(64) }, { id: "synthetic-gb-source", sha256: "b".repeat(64) }
+    { id: "synthetic-ca-source", sha256: "a".repeat(64) }, { id: "synthetic-gb-source", sha256: "b".repeat(64) },
+    { id: "geonames-admin1-2026-12-28", sha256: "d".repeat(64) },
+    { id: "geonames-readme-2026-12-28", sha256: "e".repeat(64) },
+    { id: "census-places-2026", sha256: "f".repeat(64) },
+    ...["gnis-populated-places-2026-09", "gnis-federal-codes-2026-09", "gnis-all-names-2026-09"].map((id) => ({ id, sha256: "1".repeat(64) }))
   ];
   await json("sources/sources.json", { release: "2026-02-01", sources });
   await put("data/us/zctas.jsonl", codes.map((code) => JSON.stringify({ id: `us:zcta:${code}`, code,
@@ -135,8 +139,19 @@ test("both real US commands preserve foreign layers, ZCTAs, IDs and source stati
     changedSources.sources[1].sha256 = "c".repeat(64);
     await writeFile(sourcePath, JSON.stringify(changedSources));
     for (const script of ["import-us", "import-us-zctas"]) {
-      assert.throws(() => run(script), /Preserved country source changed/);
+      assert.throws(() => run(script), /Preserved layer source changed/);
       assert.deepEqual(await snapshot(directory), rebuilt);
+    }
+    await writeFile(sourcePath, sourceBytes);
+    for (const id of ["geonames-admin1-2026-12-28", "geonames-readme-2026-12-28", "census-places-2026",
+      "gnis-populated-places-2026-09", "gnis-federal-codes-2026-09", "gnis-all-names-2026-09"]) {
+      const drifted = JSON.parse(sourceBytes);
+      drifted.sources.find((source) => source.id === id).sha256 = "0".repeat(64);
+      await writeFile(sourcePath, JSON.stringify(drifted));
+      for (const script of !id.startsWith("geonames-") ? ["import-us-zctas"] : ["import-us", "import-us-zctas"]) {
+        assert.throws(() => run(script), /Preserved layer source changed/);
+        assert.deepEqual(await snapshot(directory), rebuilt);
+      }
     }
     await writeFile(sourcePath, sourceBytes);
     await writeFile(path.join(directory, foreignFiles[1]), "corrupted\n");

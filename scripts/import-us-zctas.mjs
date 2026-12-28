@@ -7,7 +7,7 @@ import { readSnapshot } from "./rebuild-snapshot.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceManifest = JSON.parse(await readFile(path.join(root, "sources/sources.json"), "utf8"));
-const snapshot = await readSnapshot(root, sourceManifest);
+const snapshot = await readSnapshot(root, sourceManifest, ["census-zcta-2026"]);
 const source = sourceManifest.sources.find((item) => item.id === "census-zcta-2026");
 if (!source) throw new Error("Missing Census ZCTA source manifest entry");
 

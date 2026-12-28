@@ -3,12 +3,22 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 /** Validate the published snapshot before a partial rebuild can write or replace shared indexes. */
-export async function readSnapshot(root, sources) {
+export async function readSnapshot(root, sources, rebuiltSourceIds) {
   const json = async (file) => JSON.parse(await readFile(path.join(root, file), "utf8"));
   const catalog = await json("catalog.json");
   const release = await json(`releases/${catalog.release}.json`);
   if (catalog.schemaVersion !== 1 || release.schemaVersion !== 1 || release.release !== catalog.release) {
     throw new Error("Snapshot release mismatch or unsupported version");
+  }
+  const priorSources = new Map(release.sources.map((source) => [source.id, source]));
+  const nextSources = new Map(sources.sources.map((source) => [source.id, source]));
+  if (priorSources.size !== release.sources.length || nextSources.size !== sources.sources.length) {
+    throw new Error("Duplicate snapshot source ID");
+  }
+  for (const id of new Set([...priorSources.keys(), ...nextSources.keys()])) {
+    if (!rebuiltSourceIds.includes(id) && JSON.stringify(priorSources.get(id)) !== JSON.stringify(nextSources.get(id))) {
+      throw new Error(`Preserved layer source changed: ${id}`);
+    }
   }
   const files = new Set();
   for (const output of release.outputs) {

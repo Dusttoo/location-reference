@@ -11,7 +11,7 @@ import { preservedLocalityOutputs, preserveCountryRelease, readSnapshot } from "
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceManifest = JSON.parse(await readFile(path.join(root, "sources", "sources.json"), "utf8"));
 const release = sourceManifest.release;
-const snapshot = await readSnapshot(root, sourceManifest);
+const snapshot = await readSnapshot(root, sourceManifest, ["census-places-2026", "gnis-populated-places-2026-09", "gnis-federal-codes-2026-09", "gnis-all-names-2026-09"]);
 const previousCountry = snapshot.countries.get("US");
 if (previousCountry.zcta) {
   const priorSource = snapshot.release.sources.find((item) => item.id === previousCountry.zcta.sourceId);
