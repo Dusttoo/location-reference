@@ -13,7 +13,7 @@
     "test": "npm run test:international && npm run validate",
     "validate": "node scripts/validate.mjs",
     "import:ca-gb": "node scripts/import-ca-gb.mjs",
-    "test:international": "node --test --test-concurrency=1 tests/international.test.mjs"
+    "test:international": "node --test --test-concurrency=1 tests/*.test.mjs"
   },
   "engines": {
     "node": ">=22"

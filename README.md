@@ -109,7 +109,7 @@ The initial GNIS source includes 5,603 rows without a usable state or coordinate
 
 ## Rebuild and validate
 
-Node.js 22 or newer and the system `unzip` command are required.
+Node.js 22 or newer and the system `unzip` and `zip` commands are required (`zip` builds synthetic test archives only).
 
 ```sh
 npm ci
@@ -122,6 +122,8 @@ git diff --exit-code
 Downloads are intentionally ignored by Git. `npm run download:zctas` fetches and checksum-verifies the pinned Census file. Validation checks schemas, stable-ID uniqueness, source-key uniqueness, shard sorting and counts, both static lists, ZCTA code uniqueness and point bounds, and every current-release output checksum. The 2026-10-13 manifest describes the initial locality-only release; use its corresponding Git revision to retrieve those output files. A full locality rebuild additionally needs the original pinned GNIS downloads because the upstream GNIS URLs can change in place; `npm run download` will reject changed bytes.
 
 ## International expansion
+
+Both US rebuild commands verify the current snapshot's output checksums before writing. A full locality rebuild preserves other country entries/manifests, their source provenance and shared outputs, as well as the separate ZCTA layer. A ZCTA rebuild preserves the locality layers. Unchanged country snapshots retain their original date. If a preserved country's source pin has changed, rebuild that country first; neither US command silently relabels old foreign output with new provenance. Synthetic command-level tests exercise both rebuilds, exclusion statistics, repeated stable outputs and rejection of a corrupted preserved shard before any output write.
 
 The Canada and United Kingdom layer uses checksum-pinned GeoNames country snapshots: 22,166 Canadian and 43,693 UK locality suggestions. Canada has 13 province/territory shards; the United Kingdom has England, Northern Ireland (687 suggestions), Scotland and Wales. These are grouping regions, not postal counties. Crown Dependencies and overseas territories are outside GB coverage.
 
