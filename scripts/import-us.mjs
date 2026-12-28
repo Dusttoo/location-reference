@@ -6,10 +6,20 @@ import readline from "node:readline";
 import { spawn } from "node:child_process";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
+import { preservedLocalityOutputs, preserveCountryRelease, readSnapshot } from "./rebuild-snapshot.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceManifest = JSON.parse(await readFile(path.join(root, "sources", "sources.json"), "utf8"));
 const release = sourceManifest.release;
+const snapshot = await readSnapshot(root, sourceManifest, ["census-places-2026", "gnis-populated-places-2026-09", "gnis-federal-codes-2026-09", "gnis-all-names-2026-09"]);
+const previousCountry = snapshot.countries.get("US");
+if (previousCountry.zcta) {
+  const priorSource = snapshot.release.sources.find((item) => item.id === previousCountry.zcta.sourceId);
+  const currentSource = sourceManifest.sources.find((item) => item.id === previousCountry.zcta.sourceId);
+  if (!priorSource || JSON.stringify(priorSource) !== JSON.stringify(currentSource)) {
+    throw new Error("Preserved ZCTA source changed; rebuild ZCTAs first");
+  }
+}
 const downloads = path.join(root, "sources", "downloads");
 const outputDirectory = path.join(root, "data", "us", "admin1");
 
@@ -282,7 +292,7 @@ async function sha256(file) {
   return hash.digest("hex");
 }
 
-const outputs = [];
+const outputs = [...preservedLocalityOutputs(snapshot)];
 const admin1 = [];
 const allRecords = [...shards.entries()].sort(([left], [right]) => left.localeCompare(right, "en"));
 for (const [code, records] of allRecords) {
@@ -314,22 +324,30 @@ const totals = {
   excludedDuplicateGnisRows
 };
 
-const countryManifest = {
+const localityOutput = (output) => output.file === listRelative || /^data\/us\/admin1\/[^/]+\.jsonl$/.test(output.file);
+const priorLocalityOutputs = snapshot.release.outputs.filter(localityOutput);
+const nextLocalityOutputs = outputs.filter(localityOutput);
+const dataUnchanged = priorLocalityOutputs.length === nextLocalityOutputs.length
+  && nextLocalityOutputs.every((output) => priorLocalityOutputs.some((previous) => previous.file === output.file && previous.sha256 === output.sha256));
+const countryManifest = preserveCountryRelease({
   schemaVersion: 1,
   release,
   countryCode: "US",
   totals,
   list: listRelative,
-  admin1
-};
+  admin1,
+  ...(previousCountry.zcta ? { zcta: previousCountry.zcta } : {})
+}, previousCountry, dataUnchanged);
 await writeFile(path.join(root, "data", "us", "manifest.json"), `${JSON.stringify(countryManifest, null, 2)}\n`);
 outputs.push({ file: "data/us/manifest.json", sha256: await sha256(path.join(root, "data", "us", "manifest.json")) });
 
 const catalog = {
-  schemaVersion: 1,
+  ...snapshot.catalog,
   release,
   updatedAt: release,
-  countries: [{ code: "US", name: "United States", manifest: "data/us/manifest.json", localityCount: totals.records, activeLocalityCount: totals.active }]
+  countries: snapshot.catalog.countries.map((entry) => entry.code === "US"
+    ? { ...entry, localityCount: totals.records, activeLocalityCount: totals.active }
+    : entry)
 };
 await writeFile(path.join(root, "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
 outputs.push({ file: "catalog.json", sha256: await sha256(path.join(root, "catalog.json")) });

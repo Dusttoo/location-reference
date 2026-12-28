@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "release": "2026-11-15",
-  "updatedAt": "2026-11-15",
+  "release": "2026-12-28",
+  "updatedAt": "2026-12-28",
   "countries": [
     {
       "code": "US",
@@ -10,6 +10,20 @@
       "localityCount": 186877,
       "activeLocalityCount": 176176,
       "zctaCount": 33791
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "manifest": "data/ca/manifest.json",
+      "localityCount": 22166,
+      "activeLocalityCount": 22166
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "manifest": "data/gb/manifest.json",
+      "localityCount": 43693,
+      "activeLocalityCount": 43693
     }
   ]
 }

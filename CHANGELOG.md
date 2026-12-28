@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 (candidate)
+
+- Add Canada and United Kingdom populated-place suggestion snapshots and an explicit 17-subdivision crosswalk with source attribution, input/output checksums and bounded coverage.
+- Preserve all U.S. data/IDs and historical releases. Country snapshots may retain their original release date under a newer catalog.
+- Keep locality suggestions separate from address validity, postal rules and deliverability; retain homonyms and Unicode aliases.
+
+
 ## 2026-11-15
 
 ### Added

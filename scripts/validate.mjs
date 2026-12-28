@@ -7,6 +7,7 @@ import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
 import Ajv from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { validateInternational } from "./validate-ca-gb.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -56,9 +57,9 @@ validateWith("https://location-reference.local/schema/country-manifest.schema.js
 validateWith("https://location-reference.local/schema/source-manifest.schema.json", sources, "sources/sources.json");
 validateWith("https://location-reference.local/schema/release.schema.json", release, `releases/${catalog.release}.json`);
 
-assert(catalog.release === country.release && country.release === sources.release && sources.release === release.release, "Release dates do not agree");
+assert(country.release <= catalog.release && catalog.release === sources.release && sources.release === release.release, "Release dates do not agree");
 assert(JSON.stringify(sources.sources) === JSON.stringify(release.sources), "Release sources differ from sources/sources.json");
-assert(catalog.countries.length === 1 && catalog.countries[0].code === "US", "Catalog must contain one U.S. entry");
+assert(JSON.stringify(catalog.countries.map((entry) => entry.code)) === JSON.stringify(["US", "CA", "GB"]), "Catalog country scope must be US, CA and GB");
 assert(catalog.countries[0].manifest === "data/us/manifest.json", "Catalog manifest path is incorrect");
 
 const outputFiles = new Set();
@@ -189,4 +190,5 @@ if (country.zcta) {
   assert(await readFile(path.join(root, zcta.list), "utf8") === `${list.join("\n")}\n`, `${zcta.list} does not match records`);
 }
 
-console.log(`Validated ${counts.records} localities, ${country.zcta?.count ?? 0} ZCTAs, ${censusGeoids.size} Census GEOIDs, ${gnisFeatureIds.size} GNIS feature IDs, and ${release.outputs.length} output checksums.`);
+await validateInternational({ root, catalog, sources, outputFiles, ids, ajv, assert });
+console.log(`Validated ${counts.records} US localities, ${country.zcta?.count ?? 0} ZCTAs, ${censusGeoids.size} Census GEOIDs, ${gnisFeatureIds.size} GNIS feature IDs, and ${release.outputs.length} output checksums.`);

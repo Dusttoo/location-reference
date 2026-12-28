@@ -37,6 +37,52 @@
       },
       "additionalProperties": false
     },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "level",
+        "subdivisionLevel",
+        "sourceId",
+        "includedFeatureCodes",
+        "excludedByReason",
+        "limitations"
+      ],
+      "properties": {
+        "level": {
+          "const": "gazetteer-populated-place-suggestions"
+        },
+        "subdivisionLevel": {
+          "enum": [
+            "province-or-territory",
+            "constituent-country"
+          ]
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "includedFeatureCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "excludedByReason": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "admin1": {
       "type": "array",
       "minItems": 1,

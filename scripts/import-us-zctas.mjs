@@ -3,9 +3,11 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readSnapshot } from "./rebuild-snapshot.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceManifest = JSON.parse(await readFile(path.join(root, "sources/sources.json"), "utf8"));
+const snapshot = await readSnapshot(root, sourceManifest, ["census-zcta-2026"]);
 const source = sourceManifest.sources.find((item) => item.id === "census-zcta-2026");
 if (!source) throw new Error("Missing Census ZCTA source manifest entry");
 
@@ -42,11 +44,14 @@ for (const line of lines) {
 records.sort((left, right) => left.code.localeCompare(right.code, "en"));
 if (records.length < 30000) throw new Error(`Unexpectedly small ZCTA dataset: ${records.length}`);
 
-const currentCatalog = JSON.parse(await readFile(path.join(root, "catalog.json"), "utf8"));
-const currentRelease = JSON.parse(await readFile(path.join(root, `releases/${currentCatalog.release}.json`), "utf8"));
-const country = JSON.parse(await readFile(path.join(root, "data/us/manifest.json"), "utf8"));
+const currentCatalog = snapshot.catalog;
+const currentRelease = snapshot.release;
+const country = snapshot.countries.get("US");
 const release = sourceManifest.release;
-country.release = release;
+const serializedRecords = `${records.map((record) => JSON.stringify(record)).join("\n")}\n`;
+const serializedList = `zcta\tlatitude\tlongitude\n${records.map((record) => [record.code, record.coordinates.latitude, record.coordinates.longitude].join("\t")).join("\n")}\n`;
+if (!country.zcta || await readFile(path.join(root, country.zcta.file), "utf8") !== serializedRecords
+  || await readFile(path.join(root, country.zcta.list), "utf8") !== serializedList) country.release = release;
 country.zcta = {
   file: "data/us/zctas.jsonl",
   list: "lists/us-zctas.txt",
@@ -56,10 +61,12 @@ country.zcta = {
 };
 currentCatalog.release = release;
 currentCatalog.updatedAt = release;
-currentCatalog.countries[0].zctaCount = records.length;
+const usEntry = currentCatalog.countries.find((entry) => entry.code === "US");
+if (!usEntry) throw new Error("Missing US catalog entry");
+usEntry.zctaCount = records.length;
 
-await writeFile(path.join(root, country.zcta.file), `${records.map((record) => JSON.stringify(record)).join("\n")}\n`);
-await writeFile(path.join(root, country.zcta.list), `zcta\tlatitude\tlongitude\n${records.map((record) => [record.code, record.coordinates.latitude, record.coordinates.longitude].join("\t")).join("\n")}\n`);
+await writeFile(path.join(root, country.zcta.file), serializedRecords);
+await writeFile(path.join(root, country.zcta.list), serializedList);
 await writeFile(path.join(root, "data/us/manifest.json"), `${JSON.stringify(country, null, 2)}\n`);
 await writeFile(path.join(root, "catalog.json"), `${JSON.stringify(currentCatalog, null, 2)}\n`);
 
